@@ -407,7 +407,7 @@
       <div class="form-group">
         <label id="pickupLabel">Pickup Address *</label>
         <div class="den-terminal-select">
-          <p>✈️ DEN terminal or 🚆 61st &amp; Peña train station?</p>
+          <p>✈️ DEN terminal or 🚆 A Line train station?</p>
           <select onchange="applyDENTerminalPickup(this.value)">
             <option value="">— Select DEN Terminal or Station —</option>
             <optgroup label="Departing Flights">
@@ -420,6 +420,7 @@
             </optgroup>
             <optgroup label="Train Station">
               <option value="61st &amp; Peña Station, 6045 N Richfield St, Denver, Colorado 80249, United States">61st &amp; Peña Station (A Line)</option>
+              <option value="40th &amp; Airport – Gateway Park Station, 3900 N Salida St, Aurora, Colorado 80011, United States">40th &amp; Airport – Gateway Park Station (A Line)</option>
             </optgroup>
           </select>
         </div>
@@ -431,7 +432,7 @@
       <div class="form-group">
         <label id="dropoffLabel">Dropoff Address *</label>
         <div class="den-terminal-select">
-          <p>✈️ DEN terminal or 🚆 61st &amp; Peña train station?</p>
+          <p>✈️ DEN terminal or 🚆 A Line train station?</p>
           <select onchange="applyDENTerminalDropoff(this.value)">
             <option value="">— Select DEN Terminal or Station —</option>
             <optgroup label="Departing Flights">
@@ -444,6 +445,7 @@
             </optgroup>
             <optgroup label="Train Station">
               <option value="61st &amp; Peña Station, 6045 N Richfield St, Denver, Colorado 80249, United States">61st &amp; Peña Station (A Line)</option>
+              <option value="40th &amp; Airport – Gateway Park Station, 3900 N Salida St, Aurora, Colorado 80011, United States">40th &amp; Airport – Gateway Park Station (A Line)</option>
             </optgroup>
           </select>
         </div>
@@ -1028,13 +1030,17 @@
     });
 
     const DEN_COORDS = [-104.6731, 39.8561];
-    const PENA_STATION_COORDS = [-104.7840, 39.8070];
-    function isPenaStation(val) { return /61st & Pe(ñ|n)a Station/i.test(val || ''); }
+    const TRAIN_STATIONS = [
+      { match: /61st & Pe(ñ|n)a Station/i, coords: [-104.7840, 39.8070] },
+      { match: /Gateway Park Station/i,     coords: [-104.7877, 39.7699] }
+    ];
+    function getStationCoords(val) { const st = TRAIN_STATIONS.find(t => t.match.test(val || '')); return st ? st.coords : null; }
 
     function applyDENTerminalPickup(val) {
       if (!val) return;
-      const station = isPenaStation(val);
-      const coords = station ? PENA_STATION_COORDS : DEN_COORDS;
+      const stationCoords = getStationCoords(val);
+      const station = !!stationCoords;
+      const coords = station ? stationCoords : DEN_COORDS;
       pickupAddress = val;
       pickupCoords = coords.slice();
       if (pickupMarker) pickupMarker.remove();
@@ -1051,8 +1057,9 @@
 
     function applyDENTerminalDropoff(val) {
       if (!val) return;
-      const station = isPenaStation(val);
-      const coords = station ? PENA_STATION_COORDS : DEN_COORDS;
+      const stationCoords = getStationCoords(val);
+      const station = !!stationCoords;
+      const coords = station ? stationCoords : DEN_COORDS;
       dropoffAddress = val;
       dropoffCoords = coords.slice();
       if (dropoffMarker) dropoffMarker.remove();
