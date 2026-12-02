@@ -407,9 +407,9 @@
       <div class="form-group">
         <label id="pickupLabel">Pickup Address *</label>
         <div class="den-terminal-select">
-          <p>✈️ Picking up or dropping off at DEN?</p>
+          <p>✈️ DEN terminal or 🚆 61st &amp; Peña train station?</p>
           <select onchange="applyDENTerminalPickup(this.value)">
-            <option value="">— Select DEN Terminal —</option>
+            <option value="">— Select DEN Terminal or Station —</option>
             <optgroup label="Departing Flights">
               <option value="Terminal West Departures, Denver, Colorado 80249, United States">Terminal West Departures</option>
               <option value="Terminal East Departures, Denver, Colorado 80249, United States">Terminal East Departures</option>
@@ -417,6 +417,9 @@
             <optgroup label="Arriving Flights">
               <option value="Terminal West Arrivals, Denver, Colorado 80249, United States">Terminal West Arrivals</option>
               <option value="Terminal East Arrivals, Denver, Colorado 80249, United States">Terminal East Arrivals</option>
+            </optgroup>
+            <optgroup label="Train Station">
+              <option value="61st &amp; Peña Station, 6045 N Richfield St, Denver, Colorado 80249, United States">61st &amp; Peña Station (A Line)</option>
             </optgroup>
           </select>
         </div>
@@ -428,9 +431,9 @@
       <div class="form-group">
         <label id="dropoffLabel">Dropoff Address *</label>
         <div class="den-terminal-select">
-          <p>✈️ Picking up or dropping off at DEN?</p>
+          <p>✈️ DEN terminal or 🚆 61st &amp; Peña train station?</p>
           <select onchange="applyDENTerminalDropoff(this.value)">
-            <option value="">— Select DEN Terminal —</option>
+            <option value="">— Select DEN Terminal or Station —</option>
             <optgroup label="Departing Flights">
               <option value="Terminal West Departures, Denver, Colorado 80249, United States">Terminal West Departures</option>
               <option value="Terminal East Departures, Denver, Colorado 80249, United States">Terminal East Departures</option>
@@ -438,6 +441,9 @@
             <optgroup label="Arriving Flights">
               <option value="Terminal West Arrivals, Denver, Colorado 80249, United States">Terminal West Arrivals</option>
               <option value="Terminal East Arrivals, Denver, Colorado 80249, United States">Terminal East Arrivals</option>
+            </optgroup>
+            <optgroup label="Train Station">
+              <option value="61st &amp; Peña Station, 6045 N Richfield St, Denver, Colorado 80249, United States">61st &amp; Peña Station (A Line)</option>
             </optgroup>
           </select>
         </div>
@@ -1022,37 +1028,43 @@
     });
 
     const DEN_COORDS = [-104.6731, 39.8561];
+    const PENA_STATION_COORDS = [-104.7840, 39.8070];
+    function isPenaStation(val) { return /61st & Pe(ñ|n)a Station/i.test(val || ''); }
 
     function applyDENTerminalPickup(val) {
       if (!val) return;
+      const station = isPenaStation(val);
+      const coords = station ? PENA_STATION_COORDS : DEN_COORDS;
       pickupAddress = val;
-      pickupCoords = DEN_COORDS.slice();
+      pickupCoords = coords.slice();
       if (pickupMarker) pickupMarker.remove();
-      if (map) pickupMarker = new mapboxgl.Marker({color: '#10b981'}).setLngLat(DEN_COORDS).addTo(map);
+      if (map) pickupMarker = new mapboxgl.Marker({color: '#10b981'}).setLngLat(coords).addTo(map);
       pickupGeocoder.setInput(val.split(',')[0]);
-      if (typeof detectedPickupAirportCode !== 'undefined') detectedPickupAirportCode = 'DEN';
+      if (!station && typeof detectedPickupAirportCode !== 'undefined') detectedPickupAirportCode = 'DEN';
       updateMapInfo();
       if (pickupCoords && dropoffCoords && map) updateMap();
       quoteBox.style.display = 'none';
       latestEstimatedFare = 0;
       const locked = document.getElementById('pickupAirportLocked');
-      if (locked) locked.classList.add('visible');
+      if (locked && !station) locked.classList.add('visible');
     }
 
     function applyDENTerminalDropoff(val) {
       if (!val) return;
+      const station = isPenaStation(val);
+      const coords = station ? PENA_STATION_COORDS : DEN_COORDS;
       dropoffAddress = val;
-      dropoffCoords = DEN_COORDS.slice();
+      dropoffCoords = coords.slice();
       if (dropoffMarker) dropoffMarker.remove();
-      if (map) dropoffMarker = new mapboxgl.Marker({color: '#ef4444'}).setLngLat(DEN_COORDS).addTo(map);
+      if (map) dropoffMarker = new mapboxgl.Marker({color: '#ef4444'}).setLngLat(coords).addTo(map);
       dropoffGeocoder.setInput(val.split(',')[0]);
-      if (typeof detectedDropoffAirportCode !== 'undefined') detectedDropoffAirportCode = 'DEN';
+      if (!station && typeof detectedDropoffAirportCode !== 'undefined') detectedDropoffAirportCode = 'DEN';
       updateMapInfo();
       if (pickupCoords && dropoffCoords && map) updateMap();
       quoteBox.style.display = 'none';
       latestEstimatedFare = 0;
       const locked = document.getElementById('dropoffAirportLocked');
-      if (locked) locked.classList.add('visible');
+      if (locked && !station) locked.classList.add('visible');
     }
 
     // Nav mobile menu
