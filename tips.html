@@ -63,6 +63,12 @@
     .back-link{text-align:center;margin-top:1.5rem;}
     .back-link a{color:var(--gray);text-decoration:none;font-weight:600;font-size:0.9rem;}
     .back-link a:hover{color:var(--primary);}
+    .name-row{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;}
+    @media(max-width:420px){.name-row{grid-template-columns:1fr;}}
+    .optional{font-weight:500;color:var(--gray);font-size:0.85rem;}
+    .hint{font-size:0.85rem;color:var(--gray);margin-top:0.4rem;}
+    .tip-btn-wide{grid-column:1 / -1;}
+    .section{margin-bottom:1.5rem;}
   </style>
 </head>
 <body>
@@ -78,6 +84,7 @@
         <li><a href="/hotels.html">Hotels</a></li>
         <li><a href="/driver.html">Driver Board</a></li>
         <li><a href="/reviews.html">Reviews</a></li>
+        <li><a href="/tips.html" class="active">💝 Tip Your Driver</a></li>
       </ul>
       <button class="nav-mobile-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
     </nav>
@@ -91,47 +98,54 @@
       </div>
 
       <div class="content">
-        <div class="section" id="tripIdSection">
-          <label for="tripId">Enter Your Trip ID</label>
-          <input type="text" id="tripId" placeholder="ABC123" maxlength="20">
-          <button class="btn btn-primary" id="lookupBtn">
-            <span id="lookupText">Find Trip</span>
-            <span class="loading" id="lookupSpinner" style="display:none;"></span>
-          </button>
-        </div>
-
         <div id="message" class="message"></div>
 
-        <div id="tipSection" style="display:none;">
-          <div class="trip-info">
-            <div class="driver-name" id="driverName"></div>
-            <div class="trip-detail"><strong>Date:</strong><span id="tripDate"></span></div>
-            <div class="trip-detail"><strong>From:</strong><span id="tripPickup"></span></div>
-            <div class="trip-detail"><strong>To:</strong><span id="tripDropoff"></span></div>
+        <div class="section">
+          <div class="name-row">
+            <div>
+              <label for="firstName">First Name *</label>
+              <input type="text" id="firstName" autocomplete="given-name" maxlength="40" placeholder="First name">
+            </div>
+            <div>
+              <label for="lastName">Last Name *</label>
+              <input type="text" id="lastName" autocomplete="family-name" maxlength="40" placeholder="Last name">
+            </div>
           </div>
+        </div>
 
-          <div class="section">
-            <label>Select Tip Amount</label>
-            <div class="tip-buttons">
-              <button class="tip-btn" data-amount="5">$5</button>
-              <button class="tip-btn" data-amount="10">$10</button>
-              <button class="tip-btn" data-amount="15">$15</button>
-              <button class="tip-btn" data-amount="20">$20</button>
-              <button class="tip-btn" data-amount="custom">Custom</button>
-            </div>
-            <div class="custom-tip" id="customTipSection">
-              <label for="customAmount">Custom Amount</label>
-              <input type="number" id="customAmount" placeholder="Enter amount" min="1" step="1">
-            </div>
-          </div>
+        <div class="section">
+          <label for="tripId">Trip ID <span class="optional">(optional)</span></label>
+          <input type="text" id="tripId" placeholder="e.g. 1387943e" maxlength="40" autocomplete="off">
+          <div class="hint">Found in your booking confirmation email.</div>
+        </div>
 
-          <div class="section">
-            <label>Choose Payment Method</label>
-            <div class="payment-buttons">
-              <button class="payment-btn venmo-btn" id="venmoBtn" disabled>💙 Venmo</button>
-              <button class="payment-btn cashapp-btn" id="cashappBtn" disabled>💚 Cash App</button>
-            </div>
+        <div class="section">
+          <label for="rideDate">Ride Date <span class="optional">(optional)</span></label>
+          <input type="date" id="rideDate">
+        </div>
+
+        <div class="section">
+          <label>Select Tip Amount</label>
+          <div class="tip-buttons">
+            <button type="button" class="tip-btn" data-amount="5">$5</button>
+            <button type="button" class="tip-btn" data-amount="10">$10</button>
+            <button type="button" class="tip-btn" data-amount="15">$15</button>
+            <button type="button" class="tip-btn" data-amount="20">$20</button>
+            <button type="button" class="tip-btn tip-btn-wide" data-amount="custom">Custom</button>
           </div>
+          <div class="custom-tip" id="customTipSection">
+            <label for="customAmount">Custom Amount</label>
+            <input type="number" id="customAmount" placeholder="Enter amount" min="1" step="1" inputmode="numeric">
+          </div>
+        </div>
+
+        <div class="section">
+          <label>Choose Payment Method</label>
+          <div class="payment-buttons">
+            <button type="button" class="payment-btn venmo-btn" id="venmoBtn" disabled>💙 Venmo</button>
+            <button type="button" class="payment-btn cashapp-btn" id="cashappBtn" disabled>💚 Cash App</button>
+          </div>
+          <div class="hint" id="payHint">Enter your first and last name and pick an amount to continue.</div>
         </div>
 
         <div class="back-link"><a href="/">← Back to Home</a></div>
@@ -144,85 +158,94 @@
     const VENMO_USERNAME = '@tway2084';
     const CASHAPP_USERNAME = '$tway66gworld';
 
-    let currentTripId = null;
     let selectedAmount = null;
-    let tripData = null;
 
+    const firstEl = document.getElementById('firstName');
+    const lastEl = document.getElementById('lastName');
+    const tripEl = document.getElementById('tripId');
+    const dateEl = document.getElementById('rideDate');
+
+    // Prefill trip ID from a link like /tips.html?trip=1387943e
     window.addEventListener('load', () => {
-      const urlParams = new URLSearchParams(window.location.search);
-      const tripId = urlParams.get('trip');
-      if (tripId) { document.getElementById('tripId').value = tripId; lookupTrip(); }
+      const tripParam = new URLSearchParams(window.location.search).get('trip');
+      if (tripParam) tripEl.value = tripParam.trim();
     });
 
-    document.getElementById('lookupBtn').addEventListener('click', lookupTrip);
-    document.getElementById('tripId').addEventListener('keypress', (e) => { if (e.key === 'Enter') lookupTrip(); });
-
-    async function lookupTrip() {
-      const tripId = document.getElementById('tripId').value.trim();
-      if (!tripId) { showMessage('Please enter a Trip ID', 'error'); return; }
-      const lookupBtn=document.getElementById('lookupBtn'),lookupText=document.getElementById('lookupText'),lookupSpinner=document.getElementById('lookupSpinner');
-      lookupBtn.disabled=true;lookupText.style.display='none';lookupSpinner.style.display='inline-block';hideMessage();
-      try {
-        const response = await fetch(`${WORKER_URL}/api/trips/${tripId}`);
-        const data = await response.json();
-        if (!response.ok || !data.ok) throw new Error(data.error || 'Trip not found');
-        tripData = data.trip; currentTripId = tripId;
-        displayTripInfo(tripData);
-        document.getElementById('tripIdSection').style.display='none';
-        document.getElementById('tipSection').style.display='block';
-      } catch (error) {
-        showMessage('❌ Trip not found. Please check your Trip ID.', 'error');
-      } finally {
-        lookupBtn.disabled=false;lookupText.style.display='inline';lookupSpinner.style.display='none';
-      }
+    function getForm() {
+      return {
+        first: firstEl.value.trim(),
+        last: lastEl.value.trim(),
+        tripId: tripEl.value.trim(),
+        rideDate: dateEl.value
+      };
     }
 
-    function displayTripInfo(trip) {
-      document.getElementById('driverName').textContent = `Tip ${trip.driver_name || 'Your Driver'}`;
-      document.getElementById('tripDate').textContent = new Date(trip.pickup_time_utc).toLocaleDateString();
-      document.getElementById('tripPickup').textContent = trip.pickup_text;
-      document.getElementById('tripDropoff').textContent = trip.dropoff_text;
+    function tipNote(f) {
+      let note = `Tip from ${f.first} ${f.last}`;
+      if (f.tripId) note += ` - Trip ${f.tripId}`;
+      if (f.rideDate) note += ` - Ride ${f.rideDate}`;
+      return note;
     }
+
+    function updatePaymentButtons() {
+      const f = getForm();
+      const ready = f.first && f.last && selectedAmount && selectedAmount > 0;
+      document.getElementById('venmoBtn').disabled = !ready;
+      document.getElementById('cashappBtn').disabled = !ready;
+      document.getElementById('payHint').style.display = ready ? 'none' : 'block';
+    }
+    [firstEl, lastEl].forEach(el => el.addEventListener('input', updatePaymentButtons));
 
     document.querySelectorAll('.tip-btn').forEach(btn => {
       btn.addEventListener('click', function() {
         document.querySelectorAll('.tip-btn').forEach(b => b.classList.remove('selected'));
         this.classList.add('selected');
         const amount = this.dataset.amount;
-        if (amount === 'custom') { document.getElementById('customTipSection').classList.add('active'); selectedAmount=null; updatePaymentButtons(); }
-        else { document.getElementById('customTipSection').classList.remove('active'); selectedAmount=parseInt(amount); updatePaymentButtons(); }
+        if (amount === 'custom') {
+          document.getElementById('customTipSection').classList.add('active');
+          const v = parseInt(document.getElementById('customAmount').value);
+          selectedAmount = v > 0 ? v : null;
+        } else {
+          document.getElementById('customTipSection').classList.remove('active');
+          selectedAmount = parseInt(amount);
+        }
+        updatePaymentButtons();
       });
     });
 
-    document.getElementById('customAmount').addEventListener('input', function() { const v=parseInt(this.value); selectedAmount=v>0?v:null; updatePaymentButtons(); });
-
-    function updatePaymentButtons() {
-      const en = selectedAmount && selectedAmount > 0;
-      document.getElementById('venmoBtn').disabled = !en;
-      document.getElementById('cashappBtn').disabled = !en;
-    }
-
-    document.getElementById('venmoBtn').addEventListener('click', () => {
-      if (selectedAmount > 0) {
-        logTip('venmo');
-        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-        if (isMobile) { window.location.href = `venmo://paycharge?txn=pay&recipients=${VENMO_USERNAME.replace('@','')}&amount=${selectedAmount}&note=Tip%20for%20Trip%20${currentTripId}`; }
-        else { alert(`💙 Venmo Payment\n\nSend $${selectedAmount} to: ${VENMO_USERNAME}\n\nNote: Tip for Trip ${currentTripId}\n\nPlease use Venmo app on your phone`); }
-      }
+    document.getElementById('customAmount').addEventListener('input', function() {
+      const v = parseInt(this.value); selectedAmount = v > 0 ? v : null; updatePaymentButtons();
     });
 
-    document.getElementById('cashappBtn').addEventListener('click', () => {
-      if (selectedAmount > 0) {
-        logTip('cashapp');
-        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    function pay(method) {
+      const f = getForm();
+      if (!f.first || !f.last) { showMessage('Please enter your first and last name.', 'error'); return; }
+      if (!(selectedAmount > 0)) { showMessage('Please choose a tip amount.', 'error'); return; }
+      hideMessage();
+      logTip(method, f);
+      const note = tipNote(f);
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+      if (method === 'venmo') {
+        if (isMobile) { window.location.href = `venmo://paycharge?txn=pay&recipients=${VENMO_USERNAME.replace('@','')}&amount=${selectedAmount}&note=${encodeURIComponent(note)}`; }
+        else { showMessage(`💙 Send $${selectedAmount} on Venmo to ${VENMO_USERNAME}. Note: "${note}". Thank you!`, 'success'); }
+      } else {
         if (isMobile) { window.location.href = `https://cash.app/${CASHAPP_USERNAME}/${selectedAmount}`; }
-        else { alert(`💚 Cash App Payment\n\nSend $${selectedAmount} to: ${CASHAPP_USERNAME}\n\nNote: Tip for Trip ${currentTripId}\n\nPlease use Cash App on your phone`); }
+        else { showMessage(`💚 Send $${selectedAmount} on Cash App to ${CASHAPP_USERNAME}. Note: "${note}". Thank you!`, 'success'); }
       }
-    });
+    }
+    document.getElementById('venmoBtn').addEventListener('click', () => pay('venmo'));
+    document.getElementById('cashappBtn').addEventListener('click', () => pay('cashapp'));
 
-    async function logTip(method) {
+    async function logTip(method, f) {
+      // The tips API stores a trip ID; when the rider has none, record their name and ride date instead.
+      const tripRef = f.tripId || `NO TRIP ID | ${f.first} ${f.last}${f.rideDate ? ' | ' + f.rideDate : ''}`;
       try {
-        await fetch(`${WORKER_URL}/api/tips`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ trip_id:currentTripId, amount:selectedAmount, method:method, timestamp:new Date().toISOString() }) });
+        await fetch(`${WORKER_URL}/api/tips`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ trip_id: tripRef, amount: selectedAmount, method: method, timestamp: new Date().toISOString(),
+            first_name: f.first, last_name: f.last, ride_date: f.rideDate || null })
+        });
       } catch (error) { console.error('Failed to log tip:', error); }
     }
 
