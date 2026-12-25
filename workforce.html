@@ -158,7 +158,7 @@ a[href^="mailto:pickuprequest"]{max-width:100%;min-width:0;white-space:nowrap;}
       <div id="map"></div>
       <div class="grid">
         <div class="form-group"><label>Shift Date *</label><input type="date" id="date" required /></div>
-        <div class="form-group"><label>Pickup Time (local) *</label><input type="time" id="time" required /></div>
+        <div class="form-group"><label>Pickup Time (Denver time) *</label><input type="time" id="time" required /></div>
       </div>
       <div class="form-group"><label>Notes (optional)</label><textarea id="notes" placeholder="Shift start time, special requests, etc..."></textarea></div>
       <div class="form-group">
@@ -252,8 +252,19 @@ a[href^="mailto:pickuprequest"]{max-width:100%;min-width:0;white-space:nowrap;}
       h.push({ name: "Thanksgiving Day", month: 11, day: nthDay(year,11,4,4), untilTime: null, afterTime: null });
       return h;
     }
+    // All pickups are in Colorado, so dates and times are read as Denver (Mountain) time, whatever time zone the rider's device is in.
+    const PICKUP_TIMEZONE = 'America/Denver';
+    function denverToUtcIso(dateStr, timeStr) {
+      const [y, m, d] = dateStr.split('-').map(Number); const [hh, mi] = timeStr.split(':').map(Number);
+      const target = Date.UTC(y, m - 1, d, hh, mi, 0);
+      const fmt = new Intl.DateTimeFormat('en-US', { timeZone: PICKUP_TIMEZONE, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const wall = t => { const p = Object.fromEntries(fmt.formatToParts(new Date(t)).map(x => [x.type, x.value])); return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second); };
+      let utc = target - (wall(target) - target);
+      utc = target - (wall(utc) - utc);
+      return new Date(utc).toISOString();
+    }
     const BOOKING_CUTOFF_HOURS = 12;
-    function isTooSoon(dateStr, timeStr) { if (!dateStr || !timeStr) return false; const [y, m, d] = dateStr.split("-").map(Number); const [hh, mm] = timeStr.split(":").map(Number); return (new Date(y, m - 1, d, hh, mm, 0).getTime() - Date.now()) < BOOKING_CUTOFF_HOURS * 3600 * 1000; }
+    function isTooSoon(dateStr, timeStr) { if (!dateStr || !timeStr) return false; const [y, m, d] = dateStr.split("-").map(Number); const [hh, mm] = timeStr.split(":").map(Number); return (new Date(denverToUtcIso(dateStr, timeStr)).getTime() - Date.now()) < BOOKING_CUTOFF_HOURS * 3600 * 1000; }
     function getHolidayName(dateStr, timeStr) {
       const [y,m,d] = dateStr.split('-').map(Number);
       const match = getHolidays(y).find(h => h.month===m && h.day===d);
@@ -353,7 +364,7 @@ a[href^="mailto:pickuprequest"]{max-width:100%;min-width:0;white-space:nowrap;}
     }
 
     function showMessage(type, text) { messageDiv.className = `message ${type}`; messageDiv.textContent = text; messageDiv.style.display = 'block'; }
-    function toUtcIso(dateStr, timeStr) { const[y,m,d]=dateStr.split('-').map(Number); const[hh,min]=timeStr.split(':').map(Number); return new Date(y,(m-1),d,hh,min,0).toISOString(); }
+    function toUtcIso(dateStr, timeStr) { return denverToUtcIso(dateStr, timeStr); }
     function getLocalYMD() { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
     function setMinDateToToday() { const today=getLocalYMD(); dateEl.min=today; if(!dateEl.value||dateEl.value<today)dateEl.value=today; }
     setMinDateToToday();
@@ -399,7 +410,7 @@ a[href^="mailto:pickuprequest"]{max-width:100%;min-width:0;white-space:nowrap;}
         pickup_text: pickupAddress,
         dropoff_text: dropoffAddress,
         pickup_time_utc: toUtcIso(dateEl.value, timeEl.value),
-        pickup_timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        pickup_timezone: PICKUP_TIMEZONE,
         flight_number: '',
         airline: '',
         airport_code: '',

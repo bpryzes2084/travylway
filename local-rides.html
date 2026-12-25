@@ -115,7 +115,7 @@ a[href^="mailto:pickuprequest"]{max-width:100%;min-width:0;white-space:nowrap;}
       <div id="map"></div>
       <div class="grid">
         <div class="form-group"><label>Pickup Date *</label><input type="date" id="date" required /></div>
-        <div class="form-group"><label>Pickup Time (local) *</label><input type="time" id="time" required /></div>
+        <div class="form-group"><label>Pickup Time (Denver time) *</label><input type="time" id="time" required /></div>
       </div>
       <div class="form-group"><label>Notes (optional)</label><textarea id="notes" placeholder="Special requests, event details, luggage count, etc..."></textarea></div>
       <div class="form-group">
@@ -176,8 +176,19 @@ a[href^="mailto:pickuprequest"]{max-width:100%;min-width:0;white-space:nowrap;}
       h.push({ name: "Thanksgiving Day",           month: 11, day: nthDay(year,11,4,4), untilTime: null, afterTime: null });
       return h;
     }
+    // All pickups are in Colorado, so dates and times are read as Denver (Mountain) time, whatever time zone the rider's device is in.
+    const PICKUP_TIMEZONE = 'America/Denver';
+    function denverToUtcIso(dateStr, timeStr) {
+      const [y, m, d] = dateStr.split('-').map(Number); const [hh, mi] = timeStr.split(':').map(Number);
+      const target = Date.UTC(y, m - 1, d, hh, mi, 0);
+      const fmt = new Intl.DateTimeFormat('en-US', { timeZone: PICKUP_TIMEZONE, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const wall = t => { const p = Object.fromEntries(fmt.formatToParts(new Date(t)).map(x => [x.type, x.value])); return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second); };
+      let utc = target - (wall(target) - target);
+      utc = target - (wall(utc) - utc);
+      return new Date(utc).toISOString();
+    }
     const BOOKING_CUTOFF_HOURS = 12;
-    function isTooSoon(dateStr, timeStr) { if (!dateStr || !timeStr) return false; const [y, m, d] = dateStr.split("-").map(Number); const [hh, mm] = timeStr.split(":").map(Number); return (new Date(y, m - 1, d, hh, mm, 0).getTime() - Date.now()) < BOOKING_CUTOFF_HOURS * 3600 * 1000; }
+    function isTooSoon(dateStr, timeStr) { if (!dateStr || !timeStr) return false; const [y, m, d] = dateStr.split("-").map(Number); const [hh, mm] = timeStr.split(":").map(Number); return (new Date(denverToUtcIso(dateStr, timeStr)).getTime() - Date.now()) < BOOKING_CUTOFF_HOURS * 3600 * 1000; }
     function getHolidayName(dateStr, timeStr) {
       const [y,m,d] = dateStr.split('-').map(Number);
       const match = getHolidays(y).find(h => h.month===m && h.day===d);
@@ -263,7 +274,7 @@ a[href^="mailto:pickuprequest"]{max-width:100%;min-width:0;white-space:nowrap;}
     }
     function updateMapInfo() { if(pickupCoords&&dropoffCoords){document.getElementById('mapInfo').innerHTML='🗺️ Route displayed: <span style="color:#10b981;">●</span> Pickup → <span style="color:#ef4444;">●</span> Dropoff';}else if(pickupCoords){document.getElementById('mapInfo').textContent='📍 Pickup location set. Add dropoff to see route.';}else if(dropoffCoords){document.getElementById('mapInfo').textContent='📍 Dropoff location set. Add pickup to see route.';} }
     function showMessage(type,text){messageDiv.className=`message ${type}`;messageDiv.textContent=text;messageDiv.style.display='block';}
-    function toUtcIso(dateStr,timeStr){const[y,m,d]=dateStr.split('-').map(Number);const[hh,min]=timeStr.split(':').map(Number);return new Date(y,(m-1),d,hh,min,0).toISOString();}
+    function toUtcIso(dateStr, timeStr) { return denverToUtcIso(dateStr, timeStr); }
     function getLocalYMD(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
     function setMinDateToToday(){const today=getLocalYMD();dateEl.min=today;if(!dateEl.value||dateEl.value<today){dateEl.value=today;}}
     setMinDateToToday();
@@ -293,7 +304,7 @@ a[href^="mailto:pickuprequest"]{max-width:100%;min-width:0;white-space:nowrap;}
 
       if(latestEstimatedFare<=0){showMessage('error','❌ Please click "Calculate Fare" to get a quote before submitting.');return;}
       submitBtn.disabled=true;submitText.style.display='none';loadingSpinner.style.display='inline-block';messageDiv.style.display='none';
-      const payload={created_by:document.getElementById('name').value.trim(),rider_phone:phoneEl.value.trim(),rider_type:'LOCAL',service_type:'LOCAL',pickup_text:pickupAddress,dropoff_text:dropoffAddress,pickup_time_utc:toUtcIso(dateEl.value,timeEl.value),pickup_timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,flight_number:'',airline:'',airport_code:'',notes:document.getElementById('notes').value.trim(),estimated_fare:latestEstimatedFare,rider_email:document.getElementById('rider_email').value.trim()||'',source:'local-rides.html','cf-turnstile-response':turnstileToken};
+      const payload={created_by:document.getElementById('name').value.trim(),rider_phone:phoneEl.value.trim(),rider_type:'LOCAL',service_type:'LOCAL',pickup_text:pickupAddress,dropoff_text:dropoffAddress,pickup_time_utc:toUtcIso(dateEl.value,timeEl.value),pickup_timezone:PICKUP_TIMEZONE,flight_number:'',airline:'',airport_code:'',notes:document.getElementById('notes').value.trim(),estimated_fare:latestEstimatedFare,rider_email:document.getElementById('rider_email').value.trim()||'',source:'local-rides.html','cf-turnstile-response':turnstileToken};
       try{
         const res=await fetch(`${CLOUDFLARE_WORKER_URL}/api/trips`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
         const data=await res.json().catch(()=>({}));

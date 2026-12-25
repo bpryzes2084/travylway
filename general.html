@@ -574,7 +574,7 @@ a[href^="mailto:pickuprequest"]{max-width:100%;min-width:0;white-space:nowrap;}
         </div>
 
         <div class="form-group">
-          <label>Pickup Time (local) *</label>
+          <label>Pickup Time (Denver time) *</label>
           <input type="time" id="time" required />
         </div>
       </div>
@@ -702,8 +702,19 @@ a[href^="mailto:pickuprequest"]{max-width:100%;min-width:0;white-space:nowrap;}
       h.push({ name: "Thanksgiving Day",           month: 11, day: nthDay(year,11,4,4), untilTime: null, afterTime: null });
       return h;
     }
+    // All pickups are in Colorado, so dates and times are read as Denver (Mountain) time, whatever time zone the rider's device is in.
+    const PICKUP_TIMEZONE = 'America/Denver';
+    function denverToUtcIso(dateStr, timeStr) {
+      const [y, m, d] = dateStr.split('-').map(Number); const [hh, mi] = timeStr.split(':').map(Number);
+      const target = Date.UTC(y, m - 1, d, hh, mi, 0);
+      const fmt = new Intl.DateTimeFormat('en-US', { timeZone: PICKUP_TIMEZONE, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const wall = t => { const p = Object.fromEntries(fmt.formatToParts(new Date(t)).map(x => [x.type, x.value])); return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second); };
+      let utc = target - (wall(target) - target);
+      utc = target - (wall(utc) - utc);
+      return new Date(utc).toISOString();
+    }
     const BOOKING_CUTOFF_HOURS = 12;
-    function isTooSoon(dateStr, timeStr) { if (!dateStr || !timeStr) return false; const [y, m, d] = dateStr.split("-").map(Number); const [hh, mm] = timeStr.split(":").map(Number); return (new Date(y, m - 1, d, hh, mm, 0).getTime() - Date.now()) < BOOKING_CUTOFF_HOURS * 3600 * 1000; }
+    function isTooSoon(dateStr, timeStr) { if (!dateStr || !timeStr) return false; const [y, m, d] = dateStr.split("-").map(Number); const [hh, mm] = timeStr.split(":").map(Number); return (new Date(denverToUtcIso(dateStr, timeStr)).getTime() - Date.now()) < BOOKING_CUTOFF_HOURS * 3600 * 1000; }
     function getHolidayName(dateStr, timeStr) {
       const [y,m,d] = dateStr.split('-').map(Number);
       const match = getHolidays(y).find(h => h.month===m && h.day===d);
@@ -1101,12 +1112,7 @@ a[href^="mailto:pickuprequest"]{max-width:100%;min-width:0;white-space:nowrap;}
       messageDiv.style.display = 'block';
     }
 
-    function toUtcIsoFromLocalDateAndTime(dateStr, timeStr) {
-      const [y, m, d] = dateStr.split('-').map(Number);
-      const [hh, min] = timeStr.split(':').map(Number);
-      const localDate = new Date(y, (m - 1), d, hh, min, 0);
-      return localDate.toISOString();
-    }
+    function toUtcIsoFromLocalDateAndTime(dateStr, timeStr) { return denverToUtcIso(dateStr, timeStr); }
 
     function getLocalYMD() {
       const d = new Date();
@@ -1243,7 +1249,7 @@ a[href^="mailto:pickuprequest"]{max-width:100%;min-width:0;white-space:nowrap;}
       loadingSpinner.style.display = 'inline-block';
       messageDiv.style.display = 'none';
 
-      const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      const timezone = PICKUP_TIMEZONE;
       const pickupTimeUTC = toUtcIsoFromLocalDateAndTime(dateVal, timeVal);
 
       const resolvedAirportCode = detectedDropoffAirportCode || detectedPickupAirportCode || '';
