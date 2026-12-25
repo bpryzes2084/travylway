@@ -248,6 +248,8 @@
       h.push({ name: "Thanksgiving Day", month: 11, day: nthDay(year,11,4,4), untilTime: null, afterTime: null });
       return h;
     }
+    const BOOKING_CUTOFF_HOURS = 12;
+    function isTooSoon(dateStr, timeStr) { if (!dateStr || !timeStr) return false; const [y, m, d] = dateStr.split("-").map(Number); const [hh, mm] = timeStr.split(":").map(Number); return (new Date(y, m - 1, d, hh, mm, 0).getTime() - Date.now()) < BOOKING_CUTOFF_HOURS * 3600 * 1000; }
     function getHolidayName(dateStr, timeStr) {
       const [y,m,d] = dateStr.split('-').map(Number);
       const match = getHolidays(y).find(h => h.month===m && h.day===d);
@@ -377,6 +379,7 @@
       if (!turnstileToken) { showMessage('error', '❌ Please complete the security verification.'); return; }
       if (!pickupAddress || !dropoffAddress) { showMessage('error', '❌ Please enter a pickup address and select your workplace.'); return; }
       if (!dateEl.value || !timeEl.value) { showMessage('error', '❌ Pickup date and time are required.'); return; }
+      if (isTooSoon(dateEl.value, timeEl.value)) { showMessage('error', '❌ Pickup requests must be submitted at least ' + BOOKING_CUTOFF_HOURS + ' hours before your pickup time. For assistance, contact us at pickuprequest@travylway.com'); return; }
       const holidayName = getHolidayName(dateEl.value, timeEl.value);
       if (holidayName) {
         showMessage('error', '❌ We are not accepting bookings on ' + holidayName + '. Please select a different date. For assistance, contact us at pickuprequest@travylway.com');

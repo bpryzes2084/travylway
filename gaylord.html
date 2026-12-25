@@ -228,6 +228,8 @@
       h.push({name:"Martin Luther King Jr. Day",month:1,day:nthDay(year,1,1,3)});h.push({name:"Presidents' Day",month:2,day:nthDay(year,2,1,3)});h.push({name:"Memorial Day",month:5,day:nthDay(year,5,1,-1)});h.push({name:"Labor Day",month:9,day:nthDay(year,9,1,1)});h.push({name:"Columbus Day",month:10,day:nthDay(year,10,1,2)});h.push({name:"Thanksgiving Day",month:11,day:nthDay(year,11,4,4), untilTime: null, afterTime: null });
       return h;
     }
+    const BOOKING_CUTOFF_HOURS = 12;
+    function isTooSoon(dateStr, timeStr) { if (!dateStr || !timeStr) return false; const [y, m, d] = dateStr.split("-").map(Number); const [hh, mm] = timeStr.split(":").map(Number); return (new Date(y, m - 1, d, hh, mm, 0).getTime() - Date.now()) < BOOKING_CUTOFF_HOURS * 3600 * 1000; }
     function getHolidayName(dateStr, timeStr){const[y,m,d]=dateStr.split('-').map(Number);const match=getHolidays(y).find(h=>h.month===m&&h.day===d);if (match && (match.untilTime || match.afterTime || match.blockFrom)) { const fmt = t => { const [hh, mm] = t.split(":").map(Number); return ((hh % 12) || 12) + ":" + String(mm).padStart(2, "0") + (hh < 12 ? " AM" : " PM"); }; if (match.untilTime && (!timeStr || timeStr < match.untilTime)) return match.name + " before " + fmt(match.untilTime); if (match.afterTime && timeStr && timeStr > match.afterTime) return match.name + " after " + fmt(match.afterTime); if (match.blockFrom && timeStr && timeStr >= match.blockFrom && timeStr < match.blockTo) return match.name + " from " + fmt(match.blockFrom) + " to " + fmt(match.blockTo); return null; } return match ? match.name : null;}
 
     const DEN_COORDS=[-104.6731,39.8561];
@@ -270,6 +272,7 @@
       if(!turnstileToken){showMessage('error','❌ Please complete the security verification.');return;}
       if(!pickupAddress||!dropoffAddress){showMessage('error','❌ Both pickup and dropoff addresses are required.');return;}
       if(!dateEl.value||!timeEl.value){showMessage('error','❌ Pickup date and time are required.');return;}
+      if (isTooSoon(dateEl.value, timeEl.value)) { showMessage('error', '❌ Pickup requests must be submitted at least ' + BOOKING_CUTOFF_HOURS + ' hours before your pickup time. For assistance, contact us at pickuprequest@travylway.com'); return; }
       const holidayName=getHolidayName(dateEl.value, timeEl.value);
       if(holidayName){showMessage('error','❌ We are not accepting bookings on '+holidayName+'. Please select a different date. For assistance, contact us at pickuprequest@travylway.com');return;}
       if(latestEstimatedFare<=0){showMessage('error','❌ Please click "Calculate Fare" to get a quote before submitting.');return;}
