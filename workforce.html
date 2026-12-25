@@ -263,6 +263,7 @@ a[href^="mailto:pickuprequest"]{max-width:100%;min-width:0;white-space:nowrap;}
       utc = target - (wall(utc) - utc);
       return new Date(utc).toISOString();
     }
+    let latestQuoteMiles = null, latestQuoteMinutes = null; // route distance/time from the fare quote, saved with the booking
     const BOOKING_CUTOFF_HOURS = 12;
     function isTooSoon(dateStr, timeStr) { if (!dateStr || !timeStr) return false; const [y, m, d] = dateStr.split("-").map(Number); const [hh, mm] = timeStr.split(":").map(Number); return (new Date(denverToUtcIso(dateStr, timeStr)).getTime() - Date.now()) < BOOKING_CUTOFF_HOURS * 3600 * 1000; }
     function getHolidayName(dateStr, timeStr) {
@@ -378,7 +379,7 @@ a[href^="mailto:pickuprequest"]{max-width:100%;min-width:0;white-space:nowrap;}
         const res = await fetch(`${CLOUDFLARE_WORKER_URL}/api/quote`, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({pickup_text: pickupAddress, dropoff_text: dropoffAddress, pickup_coords: pickupCoords, dropoff_coords: dropoffCoords, rider_type: 'WORKFORCE'}) });
         const data = await res.json();
         if (res.ok && data.ok) {
-          latestEstimatedFare = data.estimate?.total || 0;
+          latestEstimatedFare = data.estimate?.total || 0; latestQuoteMiles = Number(data.miles) > 0 ? Math.round(Number(data.miles) * 100) / 100 : null; latestQuoteMinutes = Number(data.minutes) > 0 ? Math.round(Number(data.minutes)) : null;
           quoteMilesEl.textContent = `${(data.miles||0).toFixed(1)} mi`;
           quoteMinutesEl.textContent = `${Math.round(data.minutes||0)} min`;
           quoteTotalEl.textContent = `$${latestEstimatedFare.toFixed(2)}`;
@@ -404,7 +405,7 @@ a[href^="mailto:pickuprequest"]{max-width:100%;min-width:0;white-space:nowrap;}
       submitBtn.disabled = true; submitText.style.display = 'none'; loadingSpinner.style.display = 'inline-block'; messageDiv.style.display = 'none';
       const payload = {
         created_by: document.getElementById('name').value.trim(),
-        rider_phone: phoneEl.value.trim(),
+        rider_phone: phoneEl.value.trim(), distance_miles: latestQuoteMiles, duration_minutes: latestQuoteMinutes,
         rider_type: 'WORKFORCE',
         service_type: 'WORKFORCE',
         pickup_text: pickupAddress,

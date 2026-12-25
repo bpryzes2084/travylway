@@ -713,6 +713,7 @@ a[href^="mailto:pickuprequest"]{max-width:100%;min-width:0;white-space:nowrap;}
       utc = target - (wall(utc) - utc);
       return new Date(utc).toISOString();
     }
+    let latestQuoteMiles = null, latestQuoteMinutes = null; // route distance/time from the fare quote, saved with the booking
     const BOOKING_CUTOFF_HOURS = 12;
     function isTooSoon(dateStr, timeStr) { if (!dateStr || !timeStr) return false; const [y, m, d] = dateStr.split("-").map(Number); const [hh, mm] = timeStr.split(":").map(Number); return (new Date(denverToUtcIso(dateStr, timeStr)).getTime() - Date.now()) < BOOKING_CUTOFF_HOURS * 3600 * 1000; }
     function getHolidayName(dateStr, timeStr) {
@@ -1186,7 +1187,7 @@ a[href^="mailto:pickuprequest"]{max-width:100%;min-width:0;white-space:nowrap;}
           const minutes = data.minutes || 0;
           const total = data.estimate?.total || 0;
 
-          latestEstimatedFare = total;
+          latestEstimatedFare = total; latestQuoteMiles = Number(data.miles) > 0 ? Math.round(Number(data.miles) * 100) / 100 : null; latestQuoteMinutes = Number(data.minutes) > 0 ? Math.round(Number(data.minutes)) : null;
 
           quoteMilesEl.textContent = `${miles.toFixed(1)} mi`;
           quoteMinutesEl.textContent = `${Math.round(minutes)} min`;
@@ -1256,7 +1257,7 @@ a[href^="mailto:pickuprequest"]{max-width:100%;min-width:0;white-space:nowrap;}
 
       const payload = {
         created_by: document.getElementById('name').value.trim(),
-        rider_phone: phoneEl.value.trim(),
+        rider_phone: phoneEl.value.trim(), distance_miles: latestQuoteMiles, duration_minutes: latestQuoteMinutes,
         rider_type: 'GENERAL',
         pickup_text: pickupAddress,
         dropoff_text: dropoffAddress,

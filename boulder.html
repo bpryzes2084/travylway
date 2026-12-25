@@ -219,6 +219,7 @@ a[href^="mailto:pickuprequest"]{max-width:100%;min-width:0;white-space:nowrap;}
       utc = target - (wall(utc) - utc);
       return new Date(utc).toISOString();
     }
+    let latestQuoteMiles = null, latestQuoteMinutes = null; // route distance/time from the fare quote, saved with the booking
     const BOOKING_CUTOFF_HOURS = 12;
     function isTooSoon(dateStr, timeStr) { if (!dateStr || !timeStr) return false; const [y, m, d] = dateStr.split("-").map(Number); const [hh, mm] = timeStr.split(":").map(Number); return (new Date(denverToUtcIso(dateStr, timeStr)).getTime() - Date.now()) < BOOKING_CUTOFF_HOURS * 3600 * 1000; }
     function getHolidayName(dateStr, timeStr) {
@@ -283,7 +284,7 @@ a[href^="mailto:pickuprequest"]{max-width:100%;min-width:0;white-space:nowrap;}
     quoteBtn.addEventListener('click',async()=>{
       if(!pickupAddress||!dropoffAddress){showMessage('error','❌ Please select both pickup and dropoff addresses to calculate fare.');return;}
       quoteBtn.disabled=true;quoteText.style.display='none';quoteSpinner.style.display='inline-block';messageDiv.style.display='none';
-      try{const res=await fetch(`${CLOUDFLARE_WORKER_URL}/api/quote`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pickup_text:pickupAddress,dropoff_text:dropoffAddress,pickup_coords:pickupCoords,dropoff_coords:dropoffCoords,rider_type:'BOULDER'})});const data=await res.json();if(res.ok&&data.ok){latestEstimatedFare=data.estimate?.total||0;quoteMilesEl.textContent=`${(data.miles||0).toFixed(1)} mi`;quoteMinutesEl.textContent=`${Math.round(data.minutes||0)} min`;quoteTotalEl.textContent=`$${latestEstimatedFare.toFixed(2)}`;quoteBox.style.display='block';}else throw new Error(data.error||'Failed to calculate fare');}
+      try{const res=await fetch(`${CLOUDFLARE_WORKER_URL}/api/quote`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pickup_text:pickupAddress,dropoff_text:dropoffAddress,pickup_coords:pickupCoords,dropoff_coords:dropoffCoords,rider_type:'BOULDER'})});const data=await res.json();if(res.ok&&data.ok){latestEstimatedFare=data.estimate?.total||0; latestQuoteMiles = Number(data.miles) > 0 ? Math.round(Number(data.miles) * 100) / 100 : null; latestQuoteMinutes = Number(data.minutes) > 0 ? Math.round(Number(data.minutes)) : null;quoteMilesEl.textContent=`${(data.miles||0).toFixed(1)} mi`;quoteMinutesEl.textContent=`${Math.round(data.minutes||0)} min`;quoteTotalEl.textContent=`$${latestEstimatedFare.toFixed(2)}`;quoteBox.style.display='block';}else throw new Error(data.error||'Failed to calculate fare');}
       catch(err){showMessage('error',`❌ Fare calculation error: ${err.message}`);quoteBox.style.display='none';}
       finally{quoteBtn.disabled=false;quoteText.style.display='inline';quoteSpinner.style.display='none';}
     });
@@ -303,7 +304,7 @@ a[href^="mailto:pickuprequest"]{max-width:100%;min-width:0;white-space:nowrap;}
 
       if(latestEstimatedFare<=0){showMessage('error','❌ Please click "Calculate Fare" to get a quote before submitting.');return;}
       submitBtn.disabled=true;submitText.style.display='none';loadingSpinner.style.display='inline-block';messageDiv.style.display='none';
-      const payload={created_by:document.getElementById('name').value.trim(),rider_phone:phoneEl.value.trim(),rider_type:'BOULDER',service_type:'BOULDER',pickup_text:pickupAddress,dropoff_text:dropoffAddress,pickup_time_utc:toUtcIso(dateEl.value,timeEl.value),pickup_timezone:PICKUP_TIMEZONE,flight_number:document.getElementById('flight').value.trim().toUpperCase(),airline:document.getElementById('airline').value.trim(),airport_code:'DEN',notes:document.getElementById('notes').value.trim(),estimated_fare:latestEstimatedFare,rider_email:document.getElementById('rider_email').value.trim()||'',source:'boulder.html','cf-turnstile-response':turnstileToken};
+      const payload={created_by:document.getElementById('name').value.trim(),rider_phone:phoneEl.value.trim(), distance_miles: latestQuoteMiles, duration_minutes: latestQuoteMinutes,rider_type:'BOULDER',service_type:'BOULDER',pickup_text:pickupAddress,dropoff_text:dropoffAddress,pickup_time_utc:toUtcIso(dateEl.value,timeEl.value),pickup_timezone:PICKUP_TIMEZONE,flight_number:document.getElementById('flight').value.trim().toUpperCase(),airline:document.getElementById('airline').value.trim(),airport_code:'DEN',notes:document.getElementById('notes').value.trim(),estimated_fare:latestEstimatedFare,rider_email:document.getElementById('rider_email').value.trim()||'',source:'boulder.html','cf-turnstile-response':turnstileToken};
       try{
         const res=await fetch(`${CLOUDFLARE_WORKER_URL}/api/trips`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
         const data=await res.json().catch(()=>({}));
