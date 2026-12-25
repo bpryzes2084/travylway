@@ -603,7 +603,7 @@
       h.push({ name: "Thanksgiving Day",           month: 11, day: nthDay(year,11,4,4), untilTime: null, afterTime: null });
       return h;
     }
-    const BOOKING_CUTOFF_HOURS = 12;
+    const BOOKING_CUTOFF_HOURS = 4; // crew bookings: 4-hour cutoff (other booking pages use 12)
     function isTooSoon(dateStr, timeStr) { if (!dateStr || !timeStr) return false; const [y, m, d] = dateStr.split("-").map(Number); const [hh, mm] = timeStr.split(":").map(Number); return (new Date(y, m - 1, d, hh, mm, 0).getTime() - Date.now()) < BOOKING_CUTOFF_HOURS * 3600 * 1000; }
     function getHolidayName(dateStr, timeStr) {
       const [y,m,d] = dateStr.split('-').map(Number);
