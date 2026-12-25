@@ -148,6 +148,10 @@
         <div class="form-group"><label>Pickup Date *</label><input type="date" id="date" required /></div>
         <div class="form-group"><label>Pickup Time (local) *</label><input type="time" id="time" required /></div>
       </div>
+      <div class="grid">
+        <div class="form-group"><label>Flight Number</label><input type="text" id="flight" placeholder="UA1234" maxlength="10" autocomplete="off" /><div class="hint">Optional - for airport rides, helps with flight tracking</div></div>
+        <div class="form-group"><label>Airline</label><input type="text" id="airline" placeholder="United Airlines" maxlength="60" /><div class="hint">Optional - for airport rides, helps with flight tracking</div></div>
+      </div>
       <div class="form-group"><label>Notes (optional)</label><textarea id="notes" placeholder="Special requests, event details, luggage count, etc..."></textarea></div>
       <div class="form-group">
         <button type="button" class="btn secondary" id="quoteBtn"><span id="quoteText">Calculate Fare</span><span class="loading" id="quoteSpinner" style="display:none;"></span></button>
@@ -291,7 +295,7 @@
 
       if(latestEstimatedFare<=0){showMessage('error','❌ Please click "Calculate Fare" to get a quote before submitting.');return;}
       submitBtn.disabled=true;submitText.style.display='none';loadingSpinner.style.display='inline-block';messageDiv.style.display='none';
-      const payload={created_by:document.getElementById('name').value.trim(),rider_phone:phoneEl.value.trim(),rider_type:'E470',service_type:'E470',pickup_text:pickupAddress,dropoff_text:dropoffAddress,pickup_time_utc:toUtcIso(dateEl.value,timeEl.value),pickup_timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,flight_number:'',airline:'',airport_code:'',notes:document.getElementById('notes').value.trim(),estimated_fare:latestEstimatedFare,rider_email:document.getElementById('rider_email').value.trim()||'',source:'e470.html','cf-turnstile-response':turnstileToken};
+      const payload={created_by:document.getElementById('name').value.trim(),rider_phone:phoneEl.value.trim(),rider_type:'E470',service_type:'E470',pickup_text:pickupAddress,dropoff_text:dropoffAddress,pickup_time_utc:toUtcIso(dateEl.value,timeEl.value),pickup_timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,flight_number:document.getElementById('flight').value.trim().toUpperCase(),airline:document.getElementById('airline').value.trim(),airport_code:document.getElementById('flight').value.trim()?'DEN':'',notes:document.getElementById('notes').value.trim(),estimated_fare:latestEstimatedFare,rider_email:document.getElementById('rider_email').value.trim()||'',source:'e470.html','cf-turnstile-response':turnstileToken};
       try{
         const res=await fetch(`${CLOUDFLARE_WORKER_URL}/api/trips`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
         const data=await res.json().catch(()=>({}));
