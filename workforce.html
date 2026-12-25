@@ -13,11 +13,11 @@
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     .site-header{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.08);position:sticky;top:0;z-index:9999;}
     .nav-container{max-width:1200px;margin:0 auto;padding:1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;}
-    .nav-logo{font-size:1.4rem;font-weight:900;background:linear-gradient(135deg,#667eea,#764ba2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-decoration:none;display:flex;align-items:center;gap:0.5rem;}
-    .nav-logo-dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#667eea,#10b981);box-shadow:0 0 0 5px rgba(102,126,234,0.2);flex-shrink:0;}
+    .nav-logo{font-size:1.4rem;font-weight:900;background:linear-gradient(135deg,#0F2A44,#24476B);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-decoration:none;display:flex;align-items:center;gap:0.5rem;}
+    .nav-logo-dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#0F2A44,#10b981);box-shadow:0 0 0 5px rgba(15,42,68,0.2);flex-shrink:0;}
     .nav-links{display:flex;gap:1.5rem;align-items:center;list-style:none;margin:0;padding:0;}
     .nav-links a{text-decoration:none;color:#64748b;font-weight:600;font-size:0.9rem;transition:color 0.2s;}
-    .nav-links a:hover{color:#667eea;}
+    .nav-links a:hover{color:#0F2A44;}
     .nav-mobile-btn{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;padding:0.5rem;}
     @media(max-width:768px){.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:1rem;box-shadow:0 8px 16px rgba(0,0,0,0.1);gap:0;}.nav-links a{padding:1rem;width:100%;text-align:center;border-bottom:1px solid #f1f5f9;display:block;}.nav-links.tw-open{display:flex;}.nav-mobile-btn{display:block;}}
     .page-body{flex:1;display:flex;align-items:center;justify-content:center;padding:20px;}
@@ -60,6 +60,13 @@
     .warehouse-select{width:100%;padding:12px;border:2px solid #ddd;border-radius:10px;font-size:15px;background:#fff;cursor:pointer;}
     .warehouse-select:focus{outline:none;border-color:#1e3a5f;}
   </style>
+<style id="tw-theme">
+/* TravylWay theme: navy & gold */
+#submitBtn,#registerBtn,#verifyBtn,#applyBtn,.btn-claim,.hero .btn-primary{background:#D4A72C !important;background-image:none !important;color:#0F2A44 !important;border-color:#D4A72C !important;}
+#submitBtn:hover:not(:disabled),#registerBtn:hover:not(:disabled),#verifyBtn:hover:not(:disabled),#applyBtn:hover:not(:disabled),.btn-claim:hover:not(:disabled),.hero .btn-primary:hover{background:#C29521 !important;}
+.badge-purple{background:rgba(212,167,44,0.18) !important;color:#7A5C0E !important;}
+.logo-icon,.nav-logo-dot{background:linear-gradient(135deg,#0F2A44,#D4A72C) !important;box-shadow:0 0 0 5px rgba(212,167,44,0.25) !important;}
+</style>
 </head>
 <body>
   <header class="site-header">
@@ -86,7 +93,7 @@
         <span>Contact Us on WhatsApp</span>
       </a>
     </div>
-    <div style="margin-bottom:20px;padding:14px 20px;background:linear-gradient(135deg,#4f46e5 0%,#7c3aed 100%);border-radius:8px;text-align:center;box-shadow:0 2px 8px rgba(79,70,229,0.3);">
+    <div style="margin-bottom:20px;padding:14px 20px;background:linear-gradient(135deg,#0F2A44 0%,#24476B 100%);border-radius:8px;text-align:center;box-shadow:0 2px 8px rgba(15,42,68,0.3);">
       <a href="mailto:pickuprequest@travylway.com" style="display:inline-flex;align-items:center;gap:10px;color:white;text-decoration:none;font-weight:600;font-size:1.05em;">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
         <span>pickuprequest@travylway.com</span>

@@ -12,44 +12,51 @@
         /* NAV */
         .site-header{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.08);position:sticky;top:0;z-index:9999;}
         .nav-container{max-width:1200px;margin:0 auto;padding:1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;}
-        .nav-logo{font-size:1.4rem;font-weight:900;background:linear-gradient(135deg,#667eea,#764ba2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-decoration:none;display:flex;align-items:center;gap:0.5rem;}
-        .nav-logo-dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#667eea,#10b981);box-shadow:0 0 0 5px rgba(102,126,234,0.2);flex-shrink:0;}
+        .nav-logo{font-size:1.4rem;font-weight:900;background:linear-gradient(135deg,#0F2A44,#24476B);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-decoration:none;display:flex;align-items:center;gap:0.5rem;}
+        .nav-logo-dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#0F2A44,#10b981);box-shadow:0 0 0 5px rgba(15,42,68,0.2);flex-shrink:0;}
         .nav-links{display:flex;gap:1.5rem;align-items:center;list-style:none;margin:0;padding:0;}
         .nav-links a{text-decoration:none;color:#64748b;font-weight:600;font-size:0.9rem;transition:color 0.2s;}
-        .nav-links a:hover{color:#667eea;}
-        .nav-links a.active{color:#667eea;}
+        .nav-links a:hover{color:#0F2A44;}
+        .nav-links a.active{color:#0F2A44;}
         .nav-mobile-btn{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;padding:0.5rem;}
         @media(max-width:768px){.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:1rem;box-shadow:0 8px 16px rgba(0,0,0,0.1);gap:0;}.nav-links a{padding:1rem;width:100%;text-align:center;border-bottom:1px solid #f1f5f9;display:block;}.nav-links.tw-open{display:flex;}.nav-mobile-btn{display:block;}}
 
-        body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,Cantarell,sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px;}
+        body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,Cantarell,sans-serif;background:linear-gradient(135deg,#0F2A44 0%,#24476B 100%);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px;}
         .container{background:white;padding:40px;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-width:500px;width:100%;margin-top:20px;}
         .logo{text-align:center;margin-bottom:30px;}
-        .logo h1{color:#667eea;font-size:32px;margin-bottom:5px;}
+        .logo h1{color:#0F2A44;font-size:32px;margin-bottom:5px;}
         .logo p{color:#666;font-size:14px;}
         .tabs{display:flex;margin-bottom:30px;border-bottom:2px solid #e0e0e0;}
         .tab{flex:1;padding:12px;text-align:center;cursor:pointer;color:#666;font-weight:500;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all 0.3s;}
-        .tab.active{color:#667eea;border-bottom-color:#667eea;}
+        .tab.active{color:#0F2A44;border-bottom-color:#0F2A44;}
         .form-section{display:none;}
         .form-section.active{display:block;}
         .form-group{margin-bottom:20px;}
         label{display:block;margin-bottom:8px;color:#333;font-weight:500;font-size:14px;}
         input,select{width:100%;padding:12px;border:2px solid #e0e0e0;border-radius:6px;font-size:15px;transition:border-color 0.3s;}
-        input:focus,select:focus{outline:none;border-color:#667eea;}
+        input:focus,select:focus{outline:none;border-color:#0F2A44;}
         .turnstile-container{margin:25px 0;display:flex;justify-content:center;}
-        button{width:100%;padding:14px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:white;border:none;border-radius:6px;font-size:16px;font-weight:600;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;}
-        button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 5px 15px rgba(102,126,234,0.4);}
+        button{width:100%;padding:14px;background:linear-gradient(135deg,#0F2A44 0%,#24476B 100%);color:white;border:none;border-radius:6px;font-size:16px;font-weight:600;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;}
+        button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 5px 15px rgba(15,42,68,0.4);}
         button:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
         .message{padding:12px;border-radius:6px;margin-bottom:20px;display:none;font-size:14px;}
         .message.success{background:#d4edda;color:#155724;border:1px solid #c3e6cb;display:block;}
         .message.error{background:#f8d7da;color:#721c24;border:1px solid #f5c6cb;display:block;}
-        .veteran-badge{background:#f0f4ff;border:2px solid #667eea;border-radius:6px;padding:15px;margin-bottom:20px;text-align:center;}
-        .veteran-badge h3{color:#667eea;font-size:16px;margin-bottom:5px;}
+        .veteran-badge{background:#f0f4ff;border:2px solid #0F2A44;border-radius:6px;padding:15px;margin-bottom:20px;text-align:center;}
+        .veteran-badge h3{color:#0F2A44;font-size:16px;margin-bottom:5px;}
         .veteran-badge p{color:#666;font-size:13px;}
         .back-link{text-align:center;margin-top:20px;}
-        .back-link a{color:#667eea;text-decoration:none;font-weight:500;}
+        .back-link a{color:#0F2A44;text-decoration:none;font-weight:500;}
         .back-link a:hover{text-decoration:underline;}
         @media(max-width:600px){.container{padding:25px;}.logo h1{font-size:26px;}}
     </style>
+<style id="tw-theme">
+/* TravylWay theme: navy & gold */
+#submitBtn,#registerBtn,#verifyBtn,#applyBtn,.btn-claim,.hero .btn-primary{background:#D4A72C !important;background-image:none !important;color:#0F2A44 !important;border-color:#D4A72C !important;}
+#submitBtn:hover:not(:disabled),#registerBtn:hover:not(:disabled),#verifyBtn:hover:not(:disabled),#applyBtn:hover:not(:disabled),.btn-claim:hover:not(:disabled),.hero .btn-primary:hover{background:#C29521 !important;}
+.badge-purple{background:rgba(212,167,44,0.18) !important;color:#7A5C0E !important;}
+.logo-icon,.nav-logo-dot{background:linear-gradient(135deg,#0F2A44,#D4A72C) !important;box-shadow:0 0 0 5px rgba(212,167,44,0.25) !important;}
+</style>
 </head>
 <body>
 

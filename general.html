@@ -41,7 +41,7 @@
     .nav-logo {
       font-size: 1.4rem;
       font-weight: 900;
-      background: linear-gradient(135deg, #667eea, #764ba2);
+      background: linear-gradient(135deg, #0F2A44, #24476B);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -55,8 +55,8 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #667eea, #10b981);
-      box-shadow: 0 0 0 5px rgba(102,126,234,0.2);
+      background: linear-gradient(135deg, #0F2A44, #10b981);
+      box-shadow: 0 0 0 5px rgba(15,42,68,0.2);
       flex-shrink: 0;
     }
 
@@ -74,8 +74,8 @@
       transition: color 0.2s;
     }
 
-    .nav-links a:hover { color: #667eea; }
-    .nav-links a.active { color: #667eea; }
+    .nav-links a:hover { color: #0F2A44; }
+    .nav-links a.active { color: #0F2A44; }
 
     .nav-mobile-btn {
       display: none;
@@ -112,7 +112,7 @@
     .page-body{flex:1;display:flex;align-items:center;justify-content:center;padding:20px;}
 
     body{
-      background: linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+      background: linear-gradient(135deg,#0F2A44 0%,#24476B 100%);
       min-height:100vh;
             display:flex;
       flex-direction:column;
@@ -128,7 +128,7 @@
     }
 
     .badge{
-      background: linear-gradient(135deg,#4f46e5 0%,#7c3aed 100%);
+      background: linear-gradient(135deg,#0F2A44 0%,#24476B 100%);
       color:#fff;
       padding:10px 18px;
       border-radius:999px;
@@ -174,7 +174,7 @@
 
     input:focus, textarea:focus, select:focus{
       outline:none;
-      border-color:#667eea;
+      border-color:#0F2A44;
     }
 
     textarea{ min-height:84px; resize:vertical; }
@@ -198,7 +198,7 @@
     .btn{
       width:100%;
       padding:15px;
-      background: linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+      background: linear-gradient(135deg,#0F2A44 0%,#24476B 100%);
       color:#fff;
       border:none;
       border-radius:10px;
@@ -246,7 +246,7 @@
     }
 
     .quote-row:first-child{ margin-top:0; }
-    .quote-row strong{ font-size:16px; color:#667eea; }
+    .quote-row strong{ font-size:16px; color:#0F2A44; }
 
     .message{
       padding:14px;
@@ -350,7 +350,7 @@
 
     .mapboxgl-ctrl-geocoder--input:focus{
       outline:none;
-      border-color:#667eea;
+      border-color:#0F2A44;
     }
     /* DEN Terminal Quick-Select */
     .den-terminal-select { margin-bottom: 8px; padding: 10px 14px; background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%); border: 2px solid #0284c7; border-radius: 10px; }
@@ -428,6 +428,13 @@
     .hotel-result a:hover { transform: translateY(-2px); }
 
   </style>
+<style id="tw-theme">
+/* TravylWay theme: navy & gold */
+#submitBtn,#registerBtn,#verifyBtn,#applyBtn,.btn-claim,.hero .btn-primary{background:#D4A72C !important;background-image:none !important;color:#0F2A44 !important;border-color:#D4A72C !important;}
+#submitBtn:hover:not(:disabled),#registerBtn:hover:not(:disabled),#verifyBtn:hover:not(:disabled),#applyBtn:hover:not(:disabled),.btn-claim:hover:not(:disabled),.hero .btn-primary:hover{background:#C29521 !important;}
+.badge-purple{background:rgba(212,167,44,0.18) !important;color:#7A5C0E !important;}
+.logo-icon,.nav-logo-dot{background:linear-gradient(135deg,#0F2A44,#D4A72C) !important;box-shadow:0 0 0 5px rgba(212,167,44,0.25) !important;}
+</style>
 </head>
 
 <body>
@@ -483,10 +490,10 @@
     <div style="
       margin-bottom: 20px;
       padding: 14px 20px;
-      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      background: linear-gradient(135deg, #0F2A44 0%, #24476B 100%);
       border-radius: 8px;
       text-align: center;
-      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3);
+      box-shadow: 0 2px 8px rgba(15,42,68, 0.3);
     ">
       <a href="mailto:pickuprequest@travylway.com"
          style="
@@ -1092,7 +1099,7 @@
               'line-cap': 'round'
             },
             paint: {
-              'line-color': '#667eea',
+              'line-color': '#0F2A44',
               'line-width': 4
             }
           });

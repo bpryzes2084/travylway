@@ -16,18 +16,18 @@ body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;backgro
 .form-group{margin-bottom:1.5rem}
 .form-group label{display:block;font-weight:700;margin-bottom:0.5rem;color:#333;font-size:0.95rem}
 .form-group input,.form-group select,.form-group textarea{width:100%;padding:0.75rem;border:2px solid #e0e0e0;border-radius:10px;font-size:1rem;transition:border-color 0.3s ease}
-.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:#667eea}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:#0F2A44}
 .form-group textarea{resize:vertical;min-height:100px}
 .form-group small{color:#666;font-size:0.85rem;display:block;margin-top:0.25rem}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .required{color:#ff6b6b}
-.submit-btn{width:100%;padding:1rem;background:linear-gradient(135deg,#667eea,#764ba2);color:white;border:none;border-radius:12px;font-size:1.1rem;font-weight:900;cursor:pointer;transition:all 0.3s ease;text-transform:uppercase}
-.submit-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(102,126,234,0.4)}
+.submit-btn{width:100%;padding:1rem;background:linear-gradient(135deg,#0F2A44,#24476B);color:white;border:none;border-radius:12px;font-size:1.1rem;font-weight:900;cursor:pointer;transition:all 0.3s ease;text-transform:uppercase}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(15,42,68,0.4)}
 .submit-btn:disabled{background:#ccc;cursor:not-allowed;transform:none}
 .success-message,.error-message{padding:1rem;border-radius:10px;margin-bottom:1.5rem;text-align:center;font-weight:600;display:none}
 .success-message{background:#d4edda;color:#155724;border:1px solid #c3e6cb}
 .error-message{background:#f8d7da;color:#721c24;border:1px solid #f5c6cb}
-.back-link{display:inline-block;margin-top:1.5rem;color:#667eea;text-decoration:none;font-weight:600}
+.back-link{display:inline-block;margin-top:1.5rem;color:#0F2A44;text-decoration:none;font-weight:600}
 .back-link:hover{text-decoration:underline}
 .optional-note{font-size:0.85rem;color:#666;font-style:italic;margin-bottom:1.5rem;text-align:center}
 .info-box{background:#e8f5e9;padding:1rem 1.25rem;border-radius:10px;margin-bottom:1.5rem;border-left:4px solid #25D366}
@@ -41,6 +41,13 @@ body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;backgro
 .calc-btn{background:#2196f3;color:white;border:none;padding:0.75rem 1.5rem;border-radius:8px;cursor:pointer;font-weight:700;margin:1rem 0;width:100%;font-size:1rem}
 .calc-btn:hover{background:#1976d2}
 @media(max-width:768px){.form-row{grid-template-columns:1fr}.form-card{padding:1.5rem}.form-header h1{font-size:1.5rem}}
+</style>
+<style id="tw-theme">
+/* TravylWay theme: navy & gold */
+#submitBtn,#registerBtn,#verifyBtn,#applyBtn,.btn-claim,.hero .btn-primary{background:#D4A72C !important;background-image:none !important;color:#0F2A44 !important;border-color:#D4A72C !important;}
+#submitBtn:hover:not(:disabled),#registerBtn:hover:not(:disabled),#verifyBtn:hover:not(:disabled),#applyBtn:hover:not(:disabled),.btn-claim:hover:not(:disabled),.hero .btn-primary:hover{background:#C29521 !important;}
+.badge-purple{background:rgba(212,167,44,0.18) !important;color:#7A5C0E !important;}
+.logo-icon,.nav-logo-dot{background:linear-gradient(135deg,#0F2A44,#D4A72C) !important;box-shadow:0 0 0 5px rgba(212,167,44,0.25) !important;}
 </style>
 </head>
 <body>
