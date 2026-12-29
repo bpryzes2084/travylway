@@ -715,7 +715,7 @@ a[href^="mailto:pickuprequest"]{max-width:100%;min-width:0;white-space:nowrap;}
       return new Date(utc).toISOString();
     }
     let latestQuoteMiles = null, latestQuoteMinutes = null; // route distance/time from the fare quote, saved with the booking
-    const BOOKING_CUTOFF_HOURS = 12;
+    const BOOKING_CUTOFF_HOURS = 0;
     function isTooSoon(dateStr, timeStr) { if (!dateStr || !timeStr) return false; const [y, m, d] = dateStr.split("-").map(Number); const [hh, mm] = timeStr.split(":").map(Number); return (new Date(denverToUtcIso(dateStr, timeStr)).getTime() - Date.now()) < BOOKING_CUTOFF_HOURS * 3600 * 1000; }
     function getHolidayName(dateStr, timeStr) {
       const [y,m,d] = dateStr.split('-').map(Number);
@@ -1234,7 +1234,7 @@ a[href^="mailto:pickuprequest"]{max-width:100%;min-width:0;white-space:nowrap;}
         showMessage('error', '❌ Pickup date and time are required.');
         return;
       }
-      if (isTooSoon(dateVal, timeVal)) { showMessage('error', '❌ Pickup requests must be submitted at least ' + BOOKING_CUTOFF_HOURS + ' hours before your pickup time. For assistance, contact us at pickuprequest@travylway.com'); return; }
+      if (isTooSoon(dateVal, timeVal)) { showMessage('error', '❌ That pickup time has already passed. Please choose a later time. For assistance, contact us at pickuprequest@travylway.com'); return; }
       const holidayName = getHolidayName(dateVal, timeVal);
       if (holidayName) {
         showMessage('error', '❌ We are not accepting bookings on ' + holidayName + '. Please select a different date. For assistance, contact us at pickuprequest@travylway.com');
