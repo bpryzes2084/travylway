@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Find Your Hotel - TravylWay</title>
-  <meta name="description" content="Find and book great hotel rates for your stay. TravylWay partners with Hotels.com to bring you the best deals." />
+  <title>Hotels &amp; Denver Airport Rides for Travelers Worldwide - TravylWay</title>
+  <meta name="description" content="Travelers from around the world: find your hotel and book a TravylWay ride to or from Denver International Airport (DEN). Hotel partnerships for Denver-area hotels." />
 
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
@@ -96,7 +96,7 @@
     }
 
     body {
-      background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 100%);
+      background: linear-gradient(135deg, #0F2A44 0%, #24476B 100%);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -112,7 +112,7 @@
 
     .container {
       width: 100%;
-      max-width: 700px;
+      max-width: 920px;
       background: #fff;
       border-radius: 16px;
       padding: 32px 28px;
@@ -144,7 +144,7 @@
     .hotel-header { text-align: center; margin-bottom: 28px; }
     .hotel-header .badge {
       display: inline-block;
-      background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 100%);
+      background: linear-gradient(135deg, #0F2A44 0%, #24476B 100%);
       color: #fff;
       padding: 8px 18px;
       border-radius: 999px;
@@ -154,11 +154,11 @@
       text-transform: uppercase;
       margin-bottom: 14px;
     }
-    .hotel-header h1 { font-size: 26px; font-weight: 900; color: #0c4a6e; margin-bottom: 8px; }
+    .hotel-header h1 { font-size: 26px; font-weight: 900; color: #0F2A44; margin-bottom: 8px; }
     .hotel-header p { color: #555; font-size: 14px; line-height: 1.5; }
 
     .hotel-cta {
-      background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 100%);
+      background: linear-gradient(135deg, #0F2A44 0%, #24476B 100%);
       border-radius: 14px;
       padding: 28px 24px;
       text-align: center;
@@ -169,8 +169,8 @@
     .hotel-cta a {
       display: inline-block;
       padding: 14px 36px;
-      background: #fff;
-      color: #0284c7;
+      background: #D4A72C;
+      color: #0F2A44;
       border-radius: 10px;
       font-weight: 800;
       font-size: 16px;
@@ -189,18 +189,18 @@
     @media (max-width: 500px) { .hotel-features { grid-template-columns: 1fr; } }
 
     .hotel-feature {
-      background: #f0f9ff;
-      border: 1px solid #bae6fd;
+      background: #FBF6E9;
+      border: 1px solid #EAD9A6;
       border-radius: 10px;
       padding: 14px 12px;
       text-align: center;
     }
     .hotel-feature .icon { font-size: 24px; margin-bottom: 6px; }
-    .hotel-feature h4 { font-size: 13px; font-weight: 700; color: #0c4a6e; margin-bottom: 4px; }
+    .hotel-feature h4 { font-size: 13px; font-weight: 700; color: #0F2A44; margin-bottom: 4px; }
     .hotel-feature p { font-size: 12px; color: #555; line-height: 1.4; }
 
     .back-link { text-align: center; margin-top: 20px; }
-    .back-link a { color: #0284c7; text-decoration: none; font-size: 13px; font-weight: 600; }
+    .back-link a { color: #0F2A44; text-decoration: none; font-size: 13px; font-weight: 600; }
     .back-link a:hover { text-decoration: underline; }
 
     .whatsapp-bar {
@@ -220,6 +220,31 @@
       font-weight: 600;
       font-size: 0.95em;
     }
+
+    .section-title { font-size: 20px; font-weight: 900; color: #0F2A44; margin: 30px 0 6px; }
+    .section-sub { color: #555; font-size: 14px; line-height: 1.5; margin-bottom: 14px; }
+    .area-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 640px) { .area-grid { grid-template-columns: 1fr; } }
+    .area-card { border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px; background: #fff; box-shadow: 0 2px 10px rgba(15,42,68,0.06); }
+    .area-card.featured { border: 2px solid #D4A72C; background: #FFFCF3; }
+    .area-card h4 { font-size: 16px; font-weight: 800; color: #0F2A44; }
+    .area-tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #7A5C0E; background: rgba(212,167,44,0.18); border-radius: 999px; padding: 3px 10px; align-self: flex-start; }
+    .area-card p { font-size: 13px; color: #555; line-height: 1.5; flex: 1; }
+    .area-card .ride-time { font-size: 12px; color: #0F2A44; font-weight: 700; }
+    .area-btn { display: inline-block; text-align: center; padding: 11px 16px; border-radius: 10px; background: #0F2A44; color: #fff; text-decoration: none; font-weight: 800; font-size: 14px; }
+    .area-btn:hover { background: #24476B; }
+    .area-card.featured .area-btn { background: #D4A72C; color: #0F2A44; }
+    .area-card.featured .area-btn:hover { background: #C29521; }
+    .partner-box { margin-top: 30px; border-radius: 14px; padding: 26px 24px; background: #0F2A44; color: #fff; }
+    .partner-box h3 { font-size: 20px; font-weight: 900; margin-bottom: 8px; color: #fff; }
+    .partner-box > p { color: rgba(255,255,255,0.85); font-size: 14px; line-height: 1.55; margin-bottom: 14px; }
+    .partner-list { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 16px; margin-bottom: 18px; }
+    @media (max-width: 640px) { .partner-list { grid-template-columns: 1fr; } }
+    .partner-list li { font-size: 14px; color: #fff; line-height: 1.45; padding-left: 24px; position: relative; }
+    .partner-list li::before { content: "✓"; position: absolute; left: 0; color: #D4A72C; font-weight: 900; }
+    .partner-btn { display: inline-block; padding: 13px 26px; border-radius: 10px; background: #D4A72C; color: #0F2A44; font-weight: 900; text-decoration: none; font-size: 15px; }
+    .partner-btn:hover { background: #C29521; }
+    .partner-note { font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 10px; }
   </style>
 <style id="tw-theme">
 /* TravylWay theme: navy & gold */
@@ -264,37 +289,93 @@
 
     <!-- Header -->
     <div class="hotel-header">
-      <div class="badge">TravylWay Partner</div>
-      <h1>Find Your Hotel</h1>
-      <p>Search thousands of hotels worldwide and get great rates for your stay through our partner Hotels.com.</p>
+      <div class="badge">🌍 Travelers Worldwide Welcome</div>
+      <h1>Flying into Denver from Anywhere in the World?</h1>
+      <p>Travelers from all over the world land at Denver International Airport (DEN). Find your hotel, then book your TravylWay ride between the airport and where you're staying. Flight tracking and on-time pickups included.</p>
     </div>
 
     <!-- Main CTA -->
     <div class="hotel-cta">
-      <h3>Search Hotels Now</h3>
-      <p>Compare prices across hundreds of booking sites. Free cancellation on most hotels. No hidden fees.</p>
-      <a href="https://www.dpbolvw.net/click-101321407-10772148" target="_blank" rel="noopener noreferrer">
-        Search Hotels on Hotels.com →
+      <h3>Find Your Hotel, Worldwide</h3>
+      <p>Search and compare thousands of hotels worldwide through our trusted travel partner. Free cancellation on most hotels. Once you've booked your Denver stay, come back and reserve your airport ride.</p>
+      <a href="https://www.tkqlhce.com/click-101321407-15686844" target="_blank" rel="noopener noreferrer sponsored">
+        Search Hotels Worldwide →
       </a>
     </div>
 
     <!-- Features -->
     <div class="hotel-features">
       <div class="hotel-feature">
-        <div class="icon">💰</div>
-        <h4>Best Rates</h4>
-        <p>Compare prices across top booking platforms</p>
+        <div class="icon">✈️</div>
+        <h4>Flight Tracking</h4>
+        <p>We watch your flight and adjust for delays</p>
       </div>
       <div class="hotel-feature">
-        <div class="icon">✅</div>
-        <h4>Free Cancellation</h4>
-        <p>Most hotels offer free cancellation options</p>
+        <div class="icon">🏨</div>
+        <h4>Door-to-Door</h4>
+        <p>Pickup and drop-off right at your hotel's entrance</p>
       </div>
       <div class="hotel-feature">
         <div class="icon">🌍</div>
-        <h4>Worldwide</h4>
-        <p>Thousands of hotels in every destination</p>
+        <h4>Worldwide Travelers</h4>
+        <p>Arriving from across the country or around the world</p>
       </div>
+    </div>
+
+    <!-- Hotel areas -->
+    <h2 class="section-title">Book a Ride to or from Your Hotel</h2>
+    <p class="section-sub">Landing at DEN from another country or another state? Pick the area your hotel is in, then enter the hotel's name or address as your pickup or drop-off when you book.</p>
+    <div class="area-grid">
+      <div class="area-card featured">
+        <span class="area-tag">Resort</span>
+        <h4>Gaylord Rockies Resort &amp; Convention Center</h4>
+        <p>Aurora resort minutes from the airport. Has its own booking page with Gaylord rates.</p>
+        <a class="area-btn" href="/gaylord.html">Book a Gaylord Rockies ride</a>
+      </div>
+      <div class="area-card">
+        <span class="area-tag">Near the airport</span>
+        <h4>DEN Airport Hotels</h4>
+        <p>Hotels along Peña Blvd, Tower Rd and the E-470 / 40th Ave area near the airport.</p>
+        <a class="area-btn" href="/general.html">Book an airport-hotel ride</a>
+      </div>
+      <div class="area-card">
+        <span class="area-tag">City</span>
+        <h4>Downtown Denver</h4>
+        <p>Union Station, LoDo, the Convention Center, Cherry Creek and central Denver hotels.</p>
+        <a class="area-btn" href="/general.html">Book a Denver hotel ride</a>
+      </div>
+      <div class="area-card">
+        <span class="area-tag">East metro</span>
+        <h4>Aurora &amp; Green Valley Ranch</h4>
+        <p>Hotels in Aurora, Green Valley Ranch, Stapleton / Central Park and the Anschutz medical campus area.</p>
+        <a class="area-btn" href="/general.html">Book an Aurora hotel ride</a>
+      </div>
+      <div class="area-card">
+        <span class="area-tag">Northwest</span>
+        <h4>Boulder</h4>
+        <p>Hotels in Boulder and near CU Boulder, with its own Boulder booking page.</p>
+        <a class="area-btn" href="/boulder.html">Book a Boulder hotel ride</a>
+      </div>
+      <div class="area-card">
+        <span class="area-tag">Around town</span>
+        <h4>Local Hotel Rides</h4>
+        <p>Not heading to the airport? Get a ride from your hotel to dinner, events or meetings around Denver.</p>
+        <a class="area-btn" href="/local-rides.html">Book a local ride</a>
+      </div>
+    </div>
+
+    <!-- Hotel partnerships -->
+    <div class="partner-box">
+      <h3>🤝 Hotel Partners: Airport Rides for Your Guests</h3>
+      <p>Own or manage a Denver-area hotel? Partner with TravylWay to offer your guests, from across the country and around the world, reliable rides to and from Denver International Airport, without running your own shuttle.</p>
+      <ul class="partner-list">
+        <li>Scheduled and on-demand airport rides for guests</li>
+        <li>Flight tracking for domestic and international arrivals</li>
+        <li>Rides for airline crews staying at your property</li>
+        <li>Group and event transportation</li>
+      </ul>
+      <a class="partner-btn" href="mailto:pickuprequest@travylway.com?subject=Hotel%20Partnership%20Inquiry&amp;body=Hotel%20name%3A%0AContact%20name%3A%0APhone%3A%0AWhat%20you%27re%20looking%20for%3A">Become a Hotel Partner</a>
+      <p class="partner-note">Email us and we'll follow up to talk through options for your property.</p>
     </div>
 
     <!-- Back link -->
