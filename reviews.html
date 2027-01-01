@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Travylway Reviews</title>
-  <meta name="description" content="Leave a review for Travylway and read approved feedback." />
+  <meta name="description" content="Read what riders say about TravylWay airport rides in Denver, and leave your own review on Trustpilot." />
   <style>
     :root{--bg:#0f172a;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--text:#e5e7eb;--muted:rgba(229,231,235,.82);--accent:#2563eb;--ok:#064e3b;--err:#7f1d1d}
     *{box-sizing:border-box}
@@ -48,6 +48,12 @@
     .reviewTop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
     .pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:900;background:rgba(255,255,255,.10);margin-right:6px}
     .meta{opacity:.8;font-size:12px;margin-top:6px}
+    .tp-card{border-color:rgba(0,182,122,.45);background:linear-gradient(180deg,rgba(0,182,122,.10),rgba(255,255,255,.04))}
+    .tp-head{display:flex;align-items:center;gap:10px}
+    .tp-star{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:6px;background:#00b67a;color:#fff;font-size:18px;line-height:1}
+    .tp-btn{background:#00b67a;color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+    .tp-btn:hover{background:#009e6a}
+    .tp-stars{color:#D4A72C;letter-spacing:1px}
   </style>
 <style id="tw-theme">
 /* TravylWay theme: navy & gold */
@@ -82,169 +88,40 @@
   <div class="wrap">
     <div class="row" style="justify-content:space-between">
       <div>
-        <h1>Travylway Reviews</h1>
-        <p class="sub">Reviews are moderated. New reviews won't appear until approved.</p>
+        <h1>TravylWay Reviews</h1>
+        <p class="sub">What our riders say, plus a place to share your own ride on Trustpilot.</p>
       </div>
       <a class="ghost btn" href="/">Back to Home</a>
     </div>
 
-    <section class="card">
-      <h2 style="margin:0 0 6px;font-size:18px">Leave a Review</h2>
-      <div class="grid">
-        <div>
-          <label for="name">Name (optional)</label>
-          <input id="name" placeholder="First name or nickname" />
-        </div>
-        <div>
-          <label for="role">I am a…</label>
-          <select id="role">
-            <option value="TRAVELER" selected>Traveler</option>
-            <option value="CREW">Flight crew</option>
-            <option value="OTHER">Other</option>
-          </select>
-        </div>
-        <div>
-          <label for="rating">Rating</label>
-          <select id="rating">
-            <option value="5" selected>★★★★★ (5)</option>
-            <option value="4">★★★★☆ (4)</option>
-            <option value="3">★★★☆☆ (3)</option>
-            <option value="2">★★☆☆☆ (2)</option>
-            <option value="1">★☆☆☆☆ (1)</option>
-          </select>
-        </div>
-        <div>
-          <label for="airport">Airport code (optional)</label>
-          <input id="airport" placeholder="DEN" />
-          <div class="small">Example: DEN, LAX, ORD</div>
-        </div>
-        <div style="grid-column:1/-1">
-          <label for="comment">Review</label>
-          <textarea id="comment" placeholder="How was the pickup? Timing? Communication?"></textarea>
-          <div class="small">Don't include sensitive info (full address, codes, etc.).</div>
-        </div>
+    <section class="card tp-card">
+      <div class="tp-head">
+        <span class="tp-star" aria-hidden="true">★</span>
+        <h2 style="margin:0;font-size:18px">Review us on Trustpilot</h2>
       </div>
+      <p class="sub" style="margin-top:8px">Rode with TravylWay? A quick review on Trustpilot helps other travelers find a ride they can count on.</p>
       <div class="row">
-        <button class="btn primary" id="submitBtn" type="button">Submit Review</button>
-        <button class="btn ghost" id="refreshBtn" type="button">Refresh</button>
+        <a class="btn tp-btn" id="tpWriteBtn" href="https://www.trustpilot.com/evaluate/travylway.com" target="_blank" rel="noopener">Write a review on Trustpilot</a>
+        <a class="btn ghost" href="https://www.trustpilot.com/review/travylway.com" target="_blank" rel="noopener">Read our Trustpilot reviews</a>
       </div>
-      <div id="submitMsg"></div>
     </section>
 
     <section class="card">
-      <h2 style="margin:0 0 6px;font-size:18px">Approved Reviews</h2>
-      <p class="small" style="margin:0;color:var(--muted)">Only approved reviews are shown.</p>
-      <div id="reviewsBox" class="small" style="margin-top:12px">Loading reviews...</div>
+      <h2 style="margin:0 0 6px;font-size:18px">From our riders</h2>
+      <p class="small" style="margin:0;color:var(--muted)">Reviews riders shared with TravylWay directly.</p>
+      <div style="margin-top:12px">
+        <div class="review"><div class="reviewTop"><div><span class="pill">TRAVELER</span><strong>Israt T.</strong></div><div class="tp-stars" title="5/5">★★★★★</div></div><p style="margin:10px 0 0;line-height:1.55">“Clay is hands down the best driver I've had! He's incredibly punctual, professional, and genuinely cares about his riders. I always feel safe and taken care of.”</p><div class="meta">Frequent Traveler</div></div>
+        <div class="review"><div class="reviewTop"><div><span class="pill">CREW</span><strong>Andrea B. &amp; Beth M.</strong></div><div class="tp-stars" title="5/5">★★★★★</div></div><p style="margin:10px 0 0;line-height:1.55">“Clayton is so consistent and I love that I can always count on him! Even when I sit reserve in Denver, Clay makes it a point to communicate and be available!”</p><div class="meta">Flight Attendants</div></div>
+        <div class="review"><div class="reviewTop"><div><span class="pill">TRAVELER</span><strong>Israt T.</strong></div><div class="tp-stars" title="5/5">★★★★★</div></div><p style="margin:10px 0 0;line-height:1.55">“Clay is amazing when it comes to airport runs. He tracks your flight, keeps in touch the whole time, and is super flexible if your flight gets delayed or canceled.”</p></div>
+        <div class="review"><div class="reviewTop"><div><span class="pill">TRAVELER</span><strong>Jay L. &amp; Shannon</strong></div><div class="tp-stars" title="5/5">★★★★★</div></div><p style="margin:10px 0 0;line-height:1.55">“Love this Service, excellent communication, five star across the board better than Uber. Clay is reliable and always communicates if things change with flights!”</p></div>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <a class="btn tp-btn" href="https://www.trustpilot.com/evaluate/travylway.com" target="_blank" rel="noopener">Add your review on Trustpilot</a>
+      </div>
     </section>
   </div>
 
 <script>
-  const API = "/api/reviews";
-  const el = (id) => document.getElementById(id);
-  const submitBtn = el("submitBtn");
-  const refreshBtn = el("refreshBtn");
-  const submitMsg = el("submitMsg");
-  const reviewsBox = el("reviewsBox");
-
-  function escapeHtml(s){
-    return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  }
-  function stars(n){
-    n = Math.max(1, Math.min(5, Number(n) || 5));
-    return "★★★★★☆☆☆☆☆".slice(5 - n, 10 - n);
-  }
-  function normalizeAirport(v){
-    const a = String(v || "").trim().toUpperCase();
-    if (!a) return null;
-    if (!/^[A-Z0-9]{3,4}$/.test(a)) return null;
-    return a;
-  }
-  function showMsg(text, kind){
-    submitMsg.innerHTML = '<div class="msg '+kind+'">'+escapeHtml(text)+'</div>';
-  }
-
-  async function loadReviews(){
-    reviewsBox.textContent = "Loading reviews...";
-    try{
-      const res = await fetch(API + "?status=APPROVED&limit=50", { cache:"no-store" });
-      const data = await res.json().catch(()=> ({}));
-      if(!res.ok || !data.ok){
-        reviewsBox.innerHTML = '<div class="msg err">Could not load reviews.</div>';
-        return;
-      }
-      const list = Array.isArray(data.reviews) ? data.reviews : [];
-      if(!list.length){
-        reviewsBox.innerHTML = "<div>No approved reviews yet.</div>";
-        return;
-      }
-      reviewsBox.innerHTML = list.map(r => {
-        const who = r.name ? escapeHtml(r.name) : "Anonymous";
-        const role = r.role ? escapeHtml(String(r.role).toUpperCase()) : "REVIEW";
-        const airport = r.airport_code ? escapeHtml(r.airport_code) : null;
-        const rating = Number(r.rating || 5);
-        const time = r.created_at ? new Date(r.created_at).toLocaleString() : "";
-        const comment = escapeHtml(r.comment || "");
-        return `
-          <div class="review">
-            <div class="reviewTop">
-              <div>
-                <span class="pill">${role}</span>
-                ${airport ? `<span class="pill">${airport}</span>` : ``}
-              </div>
-              <div title="${rating}/5">${stars(rating)}</div>
-            </div>
-            <div style="margin-top:8px;font-weight:900">${who}</div>
-            <div style="margin-top:8px;line-height:1.45">${comment}</div>
-            <div class="meta">${escapeHtml(time)}</div>
-          </div>
-        `;
-      }).join("");
-    } catch(e){
-      console.error(e);
-      reviewsBox.innerHTML = '<div class="msg err">Network error loading reviews.</div>';
-    }
-  }
-
-  submitBtn.addEventListener("click", async () => {
-    submitMsg.innerHTML = "";
-    const payload = {
-      name: el("name").value.trim() || null,
-      role: String(el("role").value || "").trim().toUpperCase(),
-      rating: Number(el("rating").value || 5),
-      airport_code: normalizeAirport(el("airport").value),
-      comment: el("comment").value.trim()
-    };
-    if (!payload.comment || payload.comment.length < 10) {
-      return showMsg("Please write at least 10 characters.", "err");
-    }
-    if (![1,2,3,4,5].includes(payload.rating)) payload.rating = 5;
-    try{
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Submitting...";
-      const res = await fetch(API, {
-        method:"POST",
-        headers:{ "Content-Type":"application/json" },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json().catch(()=> ({}));
-      if(!res.ok || !data.ok){
-        return showMsg("Not submitted: " + (data.error || ("HTTP "+res.status)), "err");
-      }
-      showMsg("Submitted ✅ Thanks! Your review will appear after approval.", "ok");
-      el("comment").value = "";
-      loadReviews();
-    } catch(e){
-      console.error(e);
-      showMsg("Network error. Try again.", "err");
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Submit Review";
-    }
-  });
-
-  refreshBtn.addEventListener("click", loadReviews);
-  loadReviews();
-
   // Nav mobile menu
   const menuBtn = document.getElementById('menuBtn');
   const navLinks = document.getElementById('navLinks');
